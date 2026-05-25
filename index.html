@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - Python学习与项目</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #3B82F6;
+            --secondary-color: #6366F1;
+            --accent-color: #F59E0B;
+            --dark-bg: #1E293B;
+            --light-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid var(--primary-color);
+            position: relative;
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .python-topics {
+            display: grid;
+            gap: 20px;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .topic-card h3 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topic-card h3 span {
+            font-size: 1.4rem;
+        }
+
+        .topic-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .topic-card ul {
+            margin-top: 12px;
+            padding-left: 20px;
+            color: var(--text-secondary);
+        }
+
+        .topic-card li {
+            margin-bottom: 6px;
+        }
+
+        .projects-section {
+            display: grid;
+            gap: 20px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: #2563EB;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .project-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python 学习与个人项目</h1>
+            <p>记录学习历程，分享项目成果</p>
+        </header>
+
+        <div class="card">
+            <div class="card-title">📚 Python 编程知识点总结</div>
+            <div class="python-topics">
+                <div class="topic-card">
+                    <h3><span>🔧</span> 基础语法</h3>
+                    <p>Python基础语法包括变量、数据类型、运算符、控制流程等核心概念。</p>
+                    <ul>
+                        <li>变量与数据类型：int, float, str, bool, list, dict, tuple, set</li>
+                        <li>控制结构：if-else, for循环, while循环</li>
+                        <li>函数定义与调用，参数传递</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card">
+                    <h3><span>📦</span> 面向对象编程</h3>
+                    <p>面向对象是Python的核心编程范式，通过类和对象组织代码。</p>
+                    <ul>
+                        <li>类的定义与实例化</li>
+                        <li>继承、封装、多态三大特性</li>
+                        <li>特殊方法（魔术方法）：__init__, __str__, __repr__等</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card">
+                    <h3><span>📁</span> 文件与异常处理</h3>
+                    <p>文件操作和异常处理是处理外部资源的关键技能。</p>
+                    <ul>
+                        <li>文件读写：open(), read(), write(), with语句</li>
+                        <li>异常处理：try-except-finally结构</li>
+                        <li>常用异常类型：ValueError, TypeError, FileNotFoundError</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card">
+                    <h3><span>🌐</span> 模块与包</h3>
+                    <p>模块化编程提高代码复用性和可维护性。</p>
+                    <ul>
+                        <li>import语句导入模块</li>
+                        <li>自定义模块与包的创建</li>
+                        <li>常用标准库：os, sys, datetime, collections</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card">
+                    <h3><span>⚡</span> 高级特性</h3>
+                    <p>掌握Python高级特性可以写出更优雅高效的代码。</p>
+                    <ul>
+                        <li>列表推导式、生成器表达式</li>
+                        <li>装饰器(Decorator)与上下文管理器</li>
+                        <li>迭代器与生成器函数</li>
+                        <li>lambda表达式与map/reduce/filter</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🚀 个人项目</div>
+            <div class="projects-section">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-title">🎮 校生游戏</span>
+                        <a href="https://qcx-ctrl.github.io/" target="_blank" class="project-link">
+                            <span>🔗</span> 访问项目
+                        </a>
+                    </div>
+                    <p class="project-desc">一个基于网页的校园生活模拟游戏，玩家可以体验校园生活的各种场景和挑战。</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-title">🧮 求和方法总结</span>
+                        <a href="https://qcx-ctrl.github.io/sum/" target="_blank" class="project-link">
+                            <span>🔗</span> 访问项目
+                        </a>
+                    </div>
+                    <p class="project-desc">全面收录Python中的各种求和方法，从基础的内置函数到高级的并行计算技巧。</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-title">📊 数据可视化</span>
+                        <a href="https://qcx-ctrl.github.io/data/" target="_blank" class="project-link">
+                            <span>🔗</span> 访问项目
+                        </a>
+                    </div>
+                    <p class="project-desc">基于Chart.js的数据可视化项目，展示春节档电影数据分析和趋势图表。</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 个人主页 | 使用 Python 与 HTML/CSS 构建</p>
+        </footer>
+    </div>
+</body>
+</html>
